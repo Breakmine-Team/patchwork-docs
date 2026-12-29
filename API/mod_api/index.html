@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../item_tool_api/">
+        <link rel="prev" href="../mixins_api/">
       
       
         <link rel="next" href="../patching_api/">
@@ -66,17 +66,17 @@
     
       <link rel="stylesheet" href="../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/scale.css">
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../assets/document_dates/tippy/shift-away.css">
     
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/scale.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/light.css">
     
       <link rel="stylesheet" href="../../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/backdrop.css">
-    
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/light.css">
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../assets/document_dates/core/core.css">
     
@@ -367,6 +367,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../entity_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gui_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GUIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../item_api/" class="md-nav__link">
         
   
@@ -431,6 +487,34 @@
     
   
     ItemTool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mixins_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mixins
   
 
     
@@ -560,6 +644,17 @@
     <span class="md-ellipsis">
       
         bool .isServer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blockmixin-blockmixin-itemmixin-itemmixin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BlockMixin .BlockMixin / ItemMixin .ItemMixin
       
     </span>
   </a>
@@ -738,6 +833,150 @@
     <span class="md-ellipsis">
       
         bool unregisterOverlayText(handle)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Entities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descriptor-registerentityid-entityclass-rendererclass-null-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descriptor registerEntity(id, EntityClass, RendererClass = null, options = {})
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-unregisterentityid-descriptornull-getentityid-classnull-getentityclassid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bool unregisterEntity(id) / Descriptor|null getEntity(id) / Class|null getEntityClass(id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-registerentityrendererentity-renderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bool registerEntityRenderer(entity, renderer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entitynull-spawnentityid-x-y-z-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entity|null spawnEntity(id, x, y, z, options = {})
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUIs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GUIs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descriptor-registerguiid-guiclass-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descriptor registerGui(id, GuiClass, options = {})
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-unregisterguiid-descriptornull-getguiid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bool unregisterGui(id) / Descriptor|null getGui(id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screen-openguiid-args" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen openGui(id, ...args)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screen-openscreenscreenorclass-args-bool-closegui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen openScreen(screenOrClass, ...args) / bool closeGui()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handle-registerguihookscreenid-phase-handler-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handle registerGuiHook(screenId, phase, handler, options = {})
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-patchguiscreenid-patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bool patchGui(screenId, patch)
       
     </span>
   </a>
@@ -1381,6 +1620,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#blockmixin-blockmixin-itemmixin-itemmixin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BlockMixin .BlockMixin / ItemMixin .ItemMixin
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1553,6 +1803,150 @@
     <span class="md-ellipsis">
       
         bool unregisterOverlayText(handle)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Entities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descriptor-registerentityid-entityclass-rendererclass-null-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descriptor registerEntity(id, EntityClass, RendererClass = null, options = {})
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-unregisterentityid-descriptornull-getentityid-classnull-getentityclassid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bool unregisterEntity(id) / Descriptor|null getEntity(id) / Class|null getEntityClass(id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-registerentityrendererentity-renderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bool registerEntityRenderer(entity, renderer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entitynull-spawnentityid-x-y-z-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entity|null spawnEntity(id, x, y, z, options = {})
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GUIs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="GUIs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descriptor-registerguiid-guiclass-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descriptor registerGui(id, GuiClass, options = {})
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-unregisterguiid-descriptornull-getguiid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bool unregisterGui(id) / Descriptor|null getGui(id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screen-openguiid-args" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen openGui(id, ...args)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screen-openscreenscreenorclass-args-bool-closegui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen openScreen(screenOrClass, ...args) / bool closeGui()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handle-registerguihookscreenid-phase-handler-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handle registerGuiHook(screenId, phase, handler, options = {})
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bool-patchguiscreenid-patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bool patchGui(screenId, patch)
       
     </span>
   </a>
@@ -1897,16 +2291,16 @@
 
 
 <h1 id="modapi">ModAPI</h1>
-<div class='document-dates-plugin-wrapper document-dates-top'><div class='document-dates-plugin' locale=''><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2026-11-24'><span class='material-icons' data-icon='doc_created'></span><time datetime='2026-11-24T22:32:51+00:00'>2026-11-24</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-11-24'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-11-24T22:32:51+00:00'>2026-11-24</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Spinning Cubes' data-tippy-content data-tippy-raw='<a href="mailto:spiin100@outlook.com">Spinning Cubes</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='spiin100@outlook.com' /></div></div></div></div></div>
+<div class='document-dates-plugin-wrapper document-dates-top'><div class='document-dates-plugin' locale=''><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2026-11-24'><span class='material-icons' data-icon='doc_created'></span><time datetime='2026-11-24T22:32:51+00:00'>2026-11-24</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-12-29'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-12-29T20:05:13+00:00'>2026-12-29</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Spinning Cubes' data-tippy-content data-tippy-raw='<a href="mailto:spiin100@outlook.com">Spinning Cubes</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='spiin100@outlook.com' /></div></div></div></div></div>
 
-<p>Minimum Patchwork: <span class="p-badge-container"><span class="p-badge-icon"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.998 2.5A9.5 9.5 0 0 0 3.378 8H5.75a.75.75 0 0 1 0 1.5H2a1 1 0 0 1-1-1V4.75a.75.75 0 0 1 1.5 0v1.697A11 11 0 0 1 11.998 1C18.074 1 23 5.925 23 12s-4.926 11-11.002 11C6.014 23 1.146 18.223 1 12.275a.75.75 0 0 1 1.5-.037 9.5 9.5 0 0 0 9.498 9.262c5.248 0 9.502-4.253 9.502-9.5s-4.254-9.5-9.502-9.5"/><path d="M12.5 7.25a.75.75 0 0 0-1.5 0v5.5c0 .27.144.518.378.651l3.5 2a.75.75 0 0 0 .744-1.302L12.5 12.315z"/></svg></span></span><span class="p-badge-value">v1.1.0</span></span></p>
+<p>Minimum Patchwork: <span class="p-badge-container"><span class="p-badge-icon"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.998 2.5A9.5 9.5 0 0 0 3.378 8H5.75a.75.75 0 0 1 0 1.5H2a1 1 0 0 1-1-1V4.75a.75.75 0 0 1 1.5 0v1.697A11 11 0 0 1 11.998 1C18.074 1 23 5.925 23 12s-4.926 11-11.002 11C6.014 23 1.146 18.223 1 12.275a.75.75 0 0 1 1.5-.037 9.5 9.5 0 0 0 9.498 9.262c5.248 0 9.502-4.253 9.502-9.5s-4.254-9.5-9.502-9.5"/><path d="M12.5 7.25a.75.75 0 0 0-1.5 0v5.5c0 .27.144.518.378.651l3.5 2a.75.75 0 0 0 .744-1.302L12.5 12.315z"/></svg></span></span><span class="p-badge-value">v1.2.0</span></span></p>
 <details class="info">
 <summary>Under Development</summary>
 <p>Both Patchwork and its documentation are currently under active development.</p>
 <p>As new updates are introduced to Patchwork, these pages will be updated to match. Please expect occasional issues, incomplete sections, or temporary inconsistencies as the software and reference materials evolve alongside each other.</p>
 </details>
-<p>Every mod receives a <strong>ModAPI</strong> object, scoped to the mod's ID. It is passed to <code>ModLoad.onLoad</code> as the third argument (<code>modLoader</code>) and is also available as <code>ModAPI</code> inside block, item, GUI, command and tab class files.</p>
-<p>Anything registered through ModAPI is <strong>tracked per mod</strong>: when the mod is disabled, reloaded or uninstalled, all of its registrations (including file patches) are removed automatically.</p>
+<p>Every mod receives a <strong>ModAPI</strong> object, scoped to the mod's ID. It is passed to <code>ModLoad.onLoad</code> as the third argument (<code>modLoader</code>) and is also available as <code>ModAPI</code> inside block, item, entity, GUI, command, tab and mixin files.</p>
+<p>Anything registered through ModAPI is <strong>tracked per mod</strong>: when the mod is disabled, reloaded or uninstalled, all of its registrations (including file patches, GUI hooks and GUI patches) are removed automatically.</p>
 <hr />
 <h2 id="properties">Properties</h2>
 <h3 id="minecraft-minecraft"><code>Minecraft .minecraft</code></h3>
@@ -1917,6 +2311,8 @@
 <p>The ID of the mod this API instance belongs to.</p>
 <h3 id="bool-isserver"><code>bool .isServer</code></h3>
 <p>Always <code>false</code> on the client.</p>
+<h3 id="blockmixin-blockmixin-itemmixin-itemmixin"><code>BlockMixin .BlockMixin</code> / <code>ItemMixin .ItemMixin</code></h3>
+<p>Registry mixin APIs for extending existing block/item classes. See <a href="../mixins_api/">Mixins</a>.</p>
 <hr />
 <h2 id="commands">Commands</h2>
 <h3 id="entry-registercommandname-usage-description-execute-options"><code>Entry registerCommand(name, usage, description, execute, options = {})</code></h3>
@@ -1963,6 +2359,33 @@
 <p>The alias <code>onOverlayText(fn)</code> does the same.</p>
 <h3 id="bool-unregisteroverlaytexthandle"><code>bool unregisterOverlayText(handle)</code></h3>
 <p>Removes an overlay provider.</p>
+<hr />
+<h2 id="entities">Entities</h2>
+<p>Full reference: <a href="../entity_api/">Entities</a></p>
+<h3 id="descriptor-registerentityid-entityclass-rendererclass-null-options"><code>Descriptor registerEntity(id, EntityClass, RendererClass = null, options = {})</code></h3>
+<p>Registers a custom entity type under your mod's namespace.</p>
+<h3 id="bool-unregisterentityid-descriptornull-getentityid-classnull-getentityclassid"><code>bool unregisterEntity(id)</code> / <code>Descriptor|null getEntity(id)</code> / <code>Class|null getEntityClass(id)</code></h3>
+<p>Remove or look up registered entities.</p>
+<h3 id="bool-registerentityrendererentity-renderer"><code>bool registerEntityRenderer(entity, renderer)</code></h3>
+<p>Attaches a renderer to a registered entity (by ID or class).</p>
+<h3 id="entitynull-spawnentityid-x-y-z-options"><code>Entity|null spawnEntity(id, x, y, z, options = {})</code></h3>
+<p>Spawns the entity into the world. <code>options</code> may include <code>yaw</code>, <code>pitch</code>, <code>health</code>, <code>properties</code> and <code>metaData</code>.</p>
+<p>Entity files live in <code>entities/</code> with optional renderers in <code>entity_renderers/</code>.</p>
+<hr />
+<h2 id="guis">GUIs</h2>
+<p>Full reference: <a href="../gui_api/">GUIs</a></p>
+<h3 id="descriptor-registerguiid-guiclass-options"><code>Descriptor registerGui(id, GuiClass, options = {})</code></h3>
+<p>Registers a screen class under your mod's namespace.</p>
+<h3 id="bool-unregisterguiid-descriptornull-getguiid"><code>bool unregisterGui(id)</code> / <code>Descriptor|null getGui(id)</code></h3>
+<p>Remove or look up registered screens.</p>
+<h3 id="screen-openguiid-args"><code>Screen openGui(id, ...args)</code></h3>
+<p>Opens a registered or built-in screen by ID (<code>"main_menu"</code>, <code>"mods"</code>, <code>"my_mod:my_panel"</code>, ...).</p>
+<h3 id="screen-openscreenscreenorclass-args-bool-closegui"><code>Screen openScreen(screenOrClass, ...args)</code> / <code>bool closeGui()</code></h3>
+<p>Open a screen class or instance directly, or close the current screen.</p>
+<h3 id="handle-registerguihookscreenid-phase-handler-options"><code>Handle registerGuiHook(screenId, phase, handler, options = {})</code></h3>
+<p>Alias <code>onGui</code>. Subscribes to a screen lifecycle phase (<code>beforeDraw</code>, <code>afterKey</code>, <code>close</code>, ...); <code>screenId</code> may be <code>"*"</code> for all screens. Returning <code>false</code> from a cancelable phase cancels the original call.</p>
+<h3 id="bool-patchguiscreenid-patch"><code>bool patchGui(screenId, patch)</code></h3>
+<p>Patches a screen class in place: <code>methods</code>, <code>properties</code> and phase shortcuts. Reverted automatically on unload.</p>
 <hr />
 <h2 id="block-actions">Block actions</h2>
 <p>A lightweight event bus for block interactions.</p>
