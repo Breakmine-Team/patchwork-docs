@@ -20,30 +20,38 @@ export default class GuiMyPanel extends GuiScreen {
     static GUI_ID = "my_panel";   // optional; falls back to the class name
 
     init() {
-        this.addButton(new GuiButton(0, this.width / 2 - 50, 40, 100, 20, "Click me", (button) => {
+        super.init();
+        const centerX = this.width / 2;
+        this.buttonList.push(new GuiButton("Click me", centerX - 50, 40, 100, 20, () => {
             ModAPI.log("Clicked!");
         }));
     }
 
     drawScreen(stack, mouseX, mouseY, partialTicks) {
         this.drawDefaultBackground(stack);
-        super.drawScreen(stack, mouseX, mouseY, partialTicks);
+        this.drawCenteredString(stack, "My Panel", this.width / 2, 20, 0xFFFFFF);
+        super.drawScreen(stack, mouseX, mouseY, partialTicks);  // renders the buttons
     }
 }
 ```
 
-The screen ID comes from static `id` / `GUI_ID`, else from the class name (`GuiMyPanel` -> `my_panel`), and is registered under your mod's namespace: `my_mod:my_panel`. Classes receive `GuiScreen`, `GuiContainer`, `Gui`, the widget set (`GuiButton`, `GuiTextField`, `GuiTooltip`, `GuiSliderButton`, `GuiSwitchButton`, `GuiStringButton`, `GuiListButton`, `GuiPlayerPreview`), `Container`, `Slot`, `InventoryBasic`, `ItemStack`, `BlockRegistry`, `THREE`, `Sound`, `AuthLib` and `ModAPI` as dependencies.
+The screen ID comes from static `id` / `GUI_ID`, else from the class name (`GuiMyPanel` -> `my_panel`), and is registered under your mod's namespace: `my_mod:my_panel`.
+
+After `setup(minecraft, width, height)` has run (before `init()`), screens have `width` / `height` set and collect interactive widgets in `this.buttonList`. From the `Gui` base class you get `drawCenteredString`, `drawString`, `drawRect`, `drawOutlineRect`, `drawTexture` and `getTexture(id)`; the widget set (`GuiButton`, `GuiTextField`, `GuiTooltip`, `GuiSliderButton`, `GuiSwitchButton`, `GuiStringButton`, `GuiListButton`, `GuiPlayerPreview`) plus `GuiContainer`, `Container`, `Slot`, `InventoryBasic`, `ItemStack`, `BlockRegistry`, `THREE`, `Sound`, `AuthLib` and `ModAPI` are all available as dependencies. `GuiButton` is constructed as `new GuiButton(label, x, y, width, height, callback)` and supports `setTooltip(...)` and `setEnabled(...)`.
 
 ## Opening GUIs
 
 ```js
-ModAPI.openGui("my_panel");              // opens my_mod:my_panel
-ModAPI.openGui("main_menu");            // built-in screens work too
-ModAPI.openScreen(new OtherScreen());   // open a class/instance directly
+ModAPI.openGui("my_mod:my_panel");   // mod GUIs need the FULL namespaced ID
+ModAPI.openGui("main_menu");        // built-in screens use their plain id
+ModAPI.openScreen(new OtherScreen()); // open a class/instance directly
 ModAPI.closeGui();
 ```
 
-`openGui(id, ...args)` accepts mod-registered or built-in screen IDs (any GUI the game ships with, e.g. `mods`, `options`, `container_creative`) and forwards extra constructor arguments; unknown built-in IDs load lazily.
+`openGui(id, ...args)` accepts mod-registered or built-in screen IDs (any GUI the game ships with, e.g. `mods`, `options`, `container_creative`) and forwards extra constructor arguments; unknown built-in IDs load lazily and resolve asynchronously.
+
+!!! note
+    Only `registerGuiHook` / `patchGui` resolve short IDs against your mod's namespace. `openGui` and `getGui` work on normalized global IDs, so always pass `"<modId>:<gui_id>"` for your own screens.
 
 ### `Descriptor registerGui(id, GuiClass, options = {})`
 Registers a screen class at runtime under the namespaced ID. Returns the descriptor `{ id, GuiClass, modId, modName }`.
@@ -82,7 +90,7 @@ Available phases (all get an event object with `screen`, `screenId`, `minecraft`
 | `beforeScroll` / `afterScroll` | around `onScroll` | `mouseX`, `mouseY`, `amount` | **yes** |
 | `close` | after `onClose` | | no |
 
-- `screenId` may be a registered/built-in ID, or `"*"` for every screen.
+- `screenId` may be a registered/built-in ID, or `"*"` for every screen. Short IDs are resolved against your mod's namespace first.
 - Returning `false` from a cancelable phase handler cancels the original call.
 - `options.priority` orders handlers (higher runs first).
 - Hooks are per-mod and removed automatically when the mod unloads.
@@ -126,4 +134,4 @@ Rules:
 Registered GUIs, GUI hooks and GUI patches are all tracked per mod: when a mod is disabled, reloaded or uninstalled, its screens are unregistered, its hooks removed and its patches reverted automatically.
 
 !!! tip
-    `gui_textures/*.png` from your mod are exposed as `gui/<modId>/<name>` resources, ready to use inside your screens.
+    `gui_textures/*.png` from your mod are exposed as `gui/<modId>/<name>` resources — load them in a screen with `this.getTexture("gui/<modId>/<name>")`.

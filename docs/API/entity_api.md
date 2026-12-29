@@ -23,7 +23,7 @@ my_mod/
     └── EntityRobotRenderer.js
 ```
 
-The entity ID comes from the class's static `id` / `ENTITY_ID` if defined, otherwise from the class name: a leading `Entity` prefix and trailing `Entity` suffix are stripped and the rest is lowercased with underscores (`EntityRobot` in mod `my_mod` becomes `my_mod:robot`).
+The entity ID comes from the class's static `id` / `ENTITY_ID` if defined, otherwise from the class name: a leading `Entity` prefix and trailing `Entity` / `Renderer` suffixes are stripped and the rest is lowercased with underscores (`EntityRobot` in mod `my_mod` becomes `my_mod:robot`).
 
 ```js
 // entities/EntityRobot.js
@@ -32,16 +32,23 @@ export default class EntityRobot extends EntityLiving {
 
     constructor(minecraft, world, entityId, x = 0, y = 0, z = 0) {
         super(minecraft, world, entityId);
+        this.width = 0.6;    // bounding box size
+        this.height = 1.2;
+        this.health = 40;
         this.setPosition(x, y, z);
     }
 
-    onTick() {
-        // your AI here
+    onLivingUpdate() {
+        super.onLivingUpdate();  // physics / limb updates from EntityLiving
+        // your per-tick behaviour here
     }
 }
 ```
 
 Classes receive a rich dependency set, including `Entity`, `EntityLiving`, `WanderingAnimalEntity`, `EntityRenderer`, `CustomEntityRenderer`, `ModelBase`, `ModelRenderer`, `Tessellator`, `BoundingBox`, `ItemStack`, `MathHelper`, `THREE`, `Sound`, `AuthLib`, `ItemSpawnEgg` and `ModAPI`.
+
+!!! warning "Every entity needs a renderer"
+    When an entity is added to the world, the render manager instantiates a renderer for it and **throws if none is registered**. Always ship a renderer for every entity you register — extending `CustomEntityRenderer` is the quickest way to get a working, textured box model.
 
 ## Renderers
 
@@ -53,6 +60,8 @@ export default class EntityRobotRenderer extends CustomEntityRenderer {
     static entity = "robot"; // pairs with my_mod:robot
 }
 ```
+
+`CustomEntityRenderer` ships a ready-made box model out of the box, so a subclass with an empty body is already visible in the world. Override its model methods (from `ModelBase` / `ModelRenderer`) when you need custom geometry.
 
 Renderers are pushed into the world's entity render manager on registration and removed again when the mod unloads.
 
