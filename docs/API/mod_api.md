@@ -1,6 +1,6 @@
 # ModAPI
 
-Minimum Patchwork: [|octicons-history-24||v1.1.0|]
+Minimum Patchwork: [|octicons-history-24||v1.2.0|]
 
 ??? info "Under Development"
 
@@ -8,9 +8,9 @@ Minimum Patchwork: [|octicons-history-24||v1.1.0|]
     
     As new updates are introduced to Patchwork, these pages will be updated to match. Please expect occasional issues, incomplete sections, or temporary inconsistencies as the software and reference materials evolve alongside each other.
 
-Every mod receives a **ModAPI** object, scoped to the mod's ID. It is passed to `ModLoad.onLoad` as the third argument (`modLoader`) and is also available as `ModAPI` inside block, item, GUI, command and tab class files.
+Every mod receives a **ModAPI** object, scoped to the mod's ID. It is passed to `ModLoad.onLoad` as the third argument (`modLoader`) and is also available as `ModAPI` inside block, item, entity, GUI, command, tab and mixin files.
 
-Anything registered through ModAPI is **tracked per mod**: when the mod is disabled, reloaded or uninstalled, all of its registrations (including file patches) are removed automatically.
+Anything registered through ModAPI is **tracked per mod**: when the mod is disabled, reloaded or uninstalled, all of its registrations (including file patches, GUI hooks and GUI patches) are removed automatically.
 
 ---
 
@@ -27,6 +27,9 @@ The ID of the mod this API instance belongs to.
 
 ### `bool .isServer`
 Always `false` on the client.
+
+### `BlockMixin .BlockMixin` / `ItemMixin .ItemMixin`
+Registry mixin APIs for extending existing block/item classes. See [Mixins](mixins_api.md).
 
 ---
 
@@ -92,6 +95,50 @@ The alias `onOverlayText(fn)` does the same.
 
 ### `bool unregisterOverlayText(handle)`
 Removes an overlay provider.
+
+---
+
+## Entities
+
+Full reference: [Entities](entity_api.md)
+
+### `Descriptor registerEntity(id, EntityClass, RendererClass = null, options = {})`
+Registers a custom entity type under your mod's namespace.
+
+### `bool unregisterEntity(id)` / `Descriptor|null getEntity(id)` / `Class|null getEntityClass(id)`
+Remove or look up registered entities.
+
+### `bool registerEntityRenderer(entity, renderer)`
+Attaches a renderer to a registered entity (by ID or class).
+
+### `Entity|null spawnEntity(id, x, y, z, options = {})`
+Spawns the entity into the world. `options` may include `yaw`, `pitch`, `health`, `properties` and `metaData`.
+
+Entity files live in `entities/` with optional renderers in `entity_renderers/`.
+
+---
+
+## GUIs
+
+Full reference: [GUIs](gui_api.md)
+
+### `Descriptor registerGui(id, GuiClass, options = {})`
+Registers a screen class under your mod's namespace.
+
+### `bool unregisterGui(id)` / `Descriptor|null getGui(id)`
+Remove or look up registered screens.
+
+### `Screen openGui(id, ...args)`
+Opens a registered or built-in screen by ID (`"main_menu"`, `"mods"`, `"my_mod:my_panel"`, ...).
+
+### `Screen openScreen(screenOrClass, ...args)` / `bool closeGui()`
+Open a screen class or instance directly, or close the current screen.
+
+### `Handle registerGuiHook(screenId, phase, handler, options = {})`
+Alias `onGui`. Subscribes to a screen lifecycle phase (`beforeDraw`, `afterKey`, `close`, ...); `screenId` may be `"*"` for all screens. Returning `false` from a cancelable phase cancels the original call.
+
+### `bool patchGui(screenId, patch)`
+Patches a screen class in place: `methods`, `properties` and phase shortcuts. Reverted automatically on unload.
 
 ---
 

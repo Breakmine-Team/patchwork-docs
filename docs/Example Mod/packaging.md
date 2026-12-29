@@ -21,6 +21,10 @@ my_mod.zip
 │   └── BlockExample.js
 ├── items/
 │   └── ItemExample.js
+├── entities/
+│   └── EntityRobot.js
+├── entity_renderers/
+│   └── EntityRobotRenderer.js
 ├── crafting/
 │   └── BlockExampleCrafting.js
 ├── smelting/
@@ -33,6 +37,8 @@ my_mod.zip
 │   └── GuiExample.js
 ├── gui_textures/
 │   └── panel.png
+├── mixins/
+│   └── MyMixins.js
 ├── patches/
 │   └── js/net/minecraft/client/ModLoader.js
 ├── textures/

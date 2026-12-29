@@ -22,17 +22,23 @@ mods/
     │   └── BlockExample.js
     ├── items/                # custom items
     │   └── ItemExample.js
+    ├── entities/             # custom entities (v1.2.0+)
+    │   └── EntityRobot.js
+    ├── entity_renderers/     # entity renderers, auto-paired by name (v1.2.0+)
+    │   └── EntityRobotRenderer.js
     ├── crafting/             # crafting recipes for your blocks
     │   └── BlockExampleCrafting.js
     ├── smelting/             # smelting recipes for your blocks
     │   └── BlockExampleSmelting.js
-    ├── gui/                  # custom GUI screens
+    ├── gui/                  # custom GUI screens (v1.2.0+)
     │   └── GuiExample.js
     ├── gui_textures/         # .png textures for GUI screens
     ├── commands/             # chat commands
     │   └── CommandExample.js
     ├── tabs/                 # custom creative inventory tabs
     │   └── TabExample.js
+    ├── mixins/               # block/item registry mixins (v1.2.0+)
+    │   └── MyMixins.js
     ├── patches/              # file patches (paths mirror src/js/)
     │   └── net/minecraft/client/ModLoader.js
     ├── textures/             # .png block/item textures
@@ -67,7 +73,7 @@ Only `ModData.json` is required; everything else is optional and discovered by f
 
 ## ModLoad.js
 
-If a `ModLoad.js` exists, its default-exported class is instantiated and `onLoad(world, minecraft, modLoader)` is called after all of the mod's files have been registered:
+If a `ModLoad.js` exists, its default-exported class is instantiated and `onLoad(world, minecraft, modLoader)` is called after all of the mod's files have been registered (the promise it returns, if any, is awaited):
 
 ```js
 export default class ModLoad {
@@ -75,8 +81,9 @@ export default class ModLoad {
         console.log('[ModLoad] My mod loaded!');
 
         // The third argument is the ModLoader. Anything registered here
-        // (commands, hooks, keybinds, ...) is remembered and removed again
-        // automatically when the mod is disabled or uninstalled.
+        // (commands, hooks, keybinds, entities, GUIs, ...) is remembered
+        // and removed again automatically when the mod is disabled or
+        // uninstalled.
         modLoader.registerCommand(
             "example",
             "",
@@ -94,16 +101,17 @@ export default class ModLoad {
 
 ## ID conversion rules
 
-Class names in `blocks/`, `items/`, `crafting/` and `smelting/` convert to IDs automatically:
+Class names convert to IDs automatically:
 
 | Class name | Registered as (in mod `my_mod`) |
 | ---------- | ------------------------------- |
 | `BlockExampleBlock` | `my_mod:example_block` |
 | `ItemExampleIngot` | `my_mod:example_ingot` |
+| `EntityRobot` | `my_mod:robot` |
 | `BlockExampleBlockCrafting` | crafting recipe for `my_mod:example_block` |
 | `BlockExampleBlockSmelting` | smelting recipe for `my_mod:example_block` |
 
-CamelCase is split into words, a leading `Block`/`Item` prefix and a trailing `Crafting`/`Smelting` suffix are stripped, and the rest is lowercased with underscores.
+CamelCase is split into words, a leading `Block`/`Item`/`Entity` prefix and trailing suffixes are stripped, and the rest is lowercased with underscores.
 
 ## Installing a mod
 
